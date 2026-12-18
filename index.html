@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KEIJI KOMATSU</title>
+<title>KEIJI KOMATSU | Engineer × Fitness</title>
+<meta name="description" content="インフラ / クラウドエンジニア × Les Mills インストラクター、Keiji Komatsu のプロフィール。">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="KEIJI KOMATSU | Engineer × Fitness">
+<meta property="og:description" content="インフラ / クラウドエンジニア × Les Mills インストラクター。">
+<meta property="og:url" content="https://keijikomatsu.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2300d9c0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='800' text-anchor='middle' fill='%230f1020'%3EKK%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --bg:#0f1020;
@@ -26,7 +33,7 @@
     line-height:1.7;
   }
   .wrap{max-width:820px;margin:0 auto;padding:0 24px;}
-  header{padding:110px 0 70px;text-align:center;}
+  header{padding:110px 0 60px;text-align:center;}
   .avatar{
     width:88px;height:88px;
     border-radius:50%;
@@ -45,38 +52,54 @@
     background-clip:text;
     -webkit-text-fill-color:transparent;
   }
-  header p.role{
-    display:inline-block;
-    font-size:14px;
-    font-weight:600;
+  .roles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px;}
+  .roles span{
+    font-size:13.5px;
+    font-weight:700;
     color:#0f1020;
-    background:linear-gradient(90deg,var(--grad2),var(--grad1));
     padding:6px 16px;
     border-radius:100px;
-    margin-bottom:22px;
   }
+  .roles .eng{background:linear-gradient(90deg,var(--grad2),var(--grad1));}
+  .roles .fit{background:linear-gradient(90deg,var(--grad1),var(--pink));}
+  .roles .x{background:none;color:var(--muted);padding:6px 0;}
   header p.bio{
-    max-width:520px;
+    max-width:560px;
     margin:0 auto;
     color:var(--muted);
   }
+  nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:28px;font-size:13px;}
+  nav a{color:var(--muted);text-decoration:none;}
+  nav a:hover{color:var(--grad2);}
   section{padding:48px 0;}
   h2{
     font-size:22px;
     font-weight:800;
     margin-bottom:24px;
   }
+  h2 small{font-size:13px;font-weight:600;color:var(--muted);margin-left:10px;}
   section.centered h2{text-align:center;}
+  .lead{color:var(--muted);font-size:14.5px;margin-bottom:20px;}
 
-  .skills{display:flex;flex-wrap:wrap;gap:10px;}
-  .skills span{
+  .about{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:24px 26px;
+    font-size:14.5px;
+  }
+  .about p+p{margin-top:12px;}
+
+  .skills{display:flex;flex-direction:column;gap:16px;}
+  .skills h3{font-size:13px;font-weight:700;color:var(--grad2);margin-bottom:8px;letter-spacing:.04em;}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;}
+  .chips span{
     font-size:13.5px;
     font-weight:600;
     padding:8px 16px;
     border-radius:100px;
     background:var(--card);
     border:1px solid var(--line);
-    color:var(--fg);
   }
 
   .career{display:flex;flex-direction:column;gap:14px;}
@@ -99,12 +122,7 @@
     white-space:nowrap;
     padding-top:2px;
   }
-  .career .note{
-    margin-top:4px;
-    font-size:13px;
-    color:var(--muted);
-    padding:0 4px;
-  }
+  .career .note{margin-top:4px;font-size:13px;color:var(--muted);padding:0 4px;}
 
   .works{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
   .work{
@@ -118,13 +136,15 @@
   .work::before{
     content:"";
     position:absolute;top:0;left:0;right:0;height:3px;
-    background:linear-gradient(90deg,var(--grad1),var(--grad2),var(--pink));
+    background:linear-gradient(90deg,var(--grad1),var(--grad2));
   }
+  .work.fit::before{background:linear-gradient(90deg,var(--grad1),var(--pink));}
   .work h3{font-size:16px;font-weight:700;margin-bottom:8px;}
   .work p{font-size:13.5px;color:var(--muted);margin-bottom:10px;}
-  .work .tag{font-size:12px;font-weight:600;color:var(--pink);}
+  .work .tag{font-size:12px;font-weight:600;color:var(--grad2);}
+  .work.fit .tag{color:var(--pink);}
 
-  .want{list-style:none;display:flex;flex-direction:column;gap:12px;max-width:560px;margin:0 auto;}
+  .want{list-style:none;display:flex;flex-direction:column;gap:12px;max-width:600px;margin:0 auto;}
   .want li{
     background:var(--card);
     border:1px solid var(--line);
@@ -147,29 +167,51 @@
   .links a:hover{border-color:var(--grad2);color:var(--grad2);}
   footer{padding:60px 0;text-align:center;color:var(--muted);font-size:13px;}
   @media (max-width:560px){
+    header{padding-top:80px;}
+    header h1{font-size:32px;}
     .works{grid-template-columns:1fr;}
-    .career .item{flex-direction:column;}
+    .career .item{flex-direction:column;gap:4px;}
   }
 </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div class="avatar">KK</div>
+      <div class="avatar" aria-hidden="true">KK</div>
       <h1>KEIJI KOMATSU</h1>
-      <p class="role">Infrastructure / Cloud Engineer</p>
-      <p class="bio">クラウドサービスを活用したインフラ構築・運用を中心に、社内ネットワーク更改やシステム企画にも携わってきました。セキュリティエンジニア・プリセールス・情報システム担当としての経験もあります。IT活動とフィットネスの楽しさを広めたいと思っています。</p>
+      <div class="roles">
+        <span class="eng">Infrastructure / Cloud Engineer</span>
+        <span class="x">×</span>
+        <span class="fit">Les Mills インストラクター</span>
+      </div>
+      <p class="bio">クラウドを中心としたインフラの構築・運用を仕事にしながら、グループフィットネスのインストラクターとしても活動しています。「仕組みを整えること」と「体を動かす楽しさ」の両方を、まわりの人に届けたいと思っています。</p>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#engineer">Engineer</a>
+        <a href="#fitness">Fitness</a>
+        <a href="#want">Want to</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </header>
 
-    <section>
-      <h2>Career</h2>
+    <section id="about">
+      <h2>About</h2>
+      <div class="about">
+        <p>インフラエンジニアとして約20年、ネットワーク・サーバー・クラウド・セキュリティと、企業の基盤を支える仕事を続けてきました。並行して Les Mills のライセンスを持つインストラクターとして、BODYCOMBAT や BODYATTACK などのクラスを担当しています。</p>
+        <p>現在は地元へ戻ることを検討しており、2027年以降はリモートを軸に、エンジニアとしてはマネジメントやクラウド活用の企画に、フィットネスではピラティスなどの指導に取り組んでいきたいと考えています。</p>
+      </div>
+    </section>
+
+    <section id="engineer">
+      <h2>Engineer <small>Career / Skills / Achievements</small></h2>
+
       <div class="career">
         <div class="item">
           <div>
-            <h3>株式会社ウェブクルー</h3>
+            <h3>Web系事業会社</h3>
             <p>インフラエンジニア</p>
           </div>
-          <div class="period">2022.01 – 現在</div>
+          <div class="period">2022.01 –</div>
         </div>
         <div class="item">
           <div>
@@ -185,21 +227,40 @@
           </div>
           <div class="period">2018.09 – 2019.08</div>
         </div>
-        <p class="note">その他、アウトソーシングテクノロジー / クロス・ヘッド / JBSテクノロジー / メディアファイブ / エイジングにて、インフラエンジニア・総合職として従事(2007–2018)</p>
+        <p class="note">その他、アウトソーシングテクノロジー / クロス・ヘッド / JBSテクノロジー / メディアファイブ / エイジングにて、インフラエンジニア・総合職として従事（2007–2018）</p>
       </div>
     </section>
 
     <section>
       <h2>Skills</h2>
       <div class="skills">
-        <span>AWS (EC2 / Route53 / CloudFormation)</span>
-        <span>Microsoft Azure (VM)</span>
-        <span>Windows Server</span>
-        <span>Cisco Meraki</span>
-        <span>IPS / IDS製品</span>
-        <span>セキュリティ</span>
-        <span>ネットワークインフラ</span>
-        <span>ストレージ構築</span>
+        <div>
+          <h3>CLOUD / SERVER</h3>
+          <div class="chips">
+            <span>AWS (EC2 / Route53 / CloudFormation)</span>
+            <span>Microsoft Azure (VM)</span>
+            <span>Windows Server</span>
+            <span>ストレージ構築</span>
+          </div>
+        </div>
+        <div>
+          <h3>NETWORK / SECURITY</h3>
+          <div class="chips">
+            <span>FortiGate</span>
+            <span>BIG-IP</span>
+            <span>Cisco Meraki</span>
+            <span>IPS / IDS製品</span>
+            <span>DMARC / メールセキュリティ</span>
+          </div>
+        </div>
+        <div>
+          <h3>OTHERS</h3>
+          <div class="chips">
+            <span>プリセールス</span>
+            <span>情報システム</span>
+            <span>システム企画</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -208,51 +269,68 @@
       <div class="works">
         <div class="work">
           <h3>DMARCポリシー引き上げ対応</h3>
-          <p>メール認証強化のためのDMARCポリシー段階的引き上げを主導。</p>
+          <p>メール認証強化のため、DMARCポリシーの段階的な引き上げを主導。</p>
           <span class="tag">2025.03–10</span>
         </div>
         <div class="work">
-          <h3>メーリングリスト環境 スパム対策</h3>
+          <h3>メーリングリスト環境のスパム対策</h3>
           <p>社内メーリングリスト環境におけるスパムメール対策を実施。</p>
           <span class="tag">2025.08–09</span>
         </div>
         <div class="work">
           <h3>FortiGate / BIG-IP 本番環境 除却対応</h3>
-          <p>本番環境における旧ネットワーク機器の除却・移行対応。</p>
+          <p>本番環境における旧ネットワーク機器の除却・移行を担当。</p>
           <span class="tag">2024.10–2025.05</span>
         </div>
         <div class="work">
           <h3>FortiGate / BIG-IP 開発環境 除却対応</h3>
-          <p>開発環境における旧ネットワーク機器の除却・移行対応。</p>
-          <span class="tag">2024.04–09・2,000万円規模</span>
+          <p>開発環境における旧ネットワーク機器の除却・移行を担当。</p>
+          <span class="tag">2024.04–09</span>
         </div>
         <div class="work">
-          <h3>社内ナレッジツール SaaS化</h3>
+          <h3>社内ナレッジツールのSaaS化</h3>
           <p>社内ナレッジ共有ツールをSaaS環境へ移行。</p>
           <span class="tag">2022.09–11</span>
         </div>
       </div>
     </section>
 
-    <section class="centered">
-      <h2>Want to</h2>
-      <ul class="want">
-        <li>プレイヤーだけでなくマネジメント力を強化したい</li>
-        <li>クラウド活用による企画・提案・設計構築・自動化に取り組みたい</li>
-        <li>エンジニア以外の副業も検討し、事業貢献を目指したい</li>
-      </ul>
-    </section>
-
-    <section class="centered">
-      <h2>Contact</h2>
-      <div class="links">
-        <a href="https://github.com/keijikomatsu" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://speakerdeck.com/keijikomatsu" target="_blank" rel="noopener">SpeakerDeck</a>
-        <a href="https://www.wantedly.com/id/keiji_komatsu_d" target="_blank" rel="noopener">Wantedly</a>
+    <section id="fitness">
+      <h2>Fitness <small>Instructor / Athlete</small></h2>
+      <p class="lead">Les Mills のライセンスを持つインストラクターとして、グループフィットネスのクラスを担当しています。</p>
+      <div class="works">
+        <div class="work fit">
+          <h3>Les Mills インストラクター</h3>
+          <p>BODYCOMBAT / BODYATTACK / LES MILLS PILATES を担当。格闘技系・有酸素系・ピラティスのクラスで指導。</p>
+          <span class="tag">Group Fitness</span>
+        </div>
+        <div class="work fit">
+          <h3>HYROX</h3>
+          <p>HYROX CHIBA 2026（MEN Single Open）完走、2:05:59。次は HYROX Nagoya 2027 でサブ90分を目指します。</p>
+          <span class="tag">2026.08 – / Next: 2027.04</span>
+        </div>
       </div>
     </section>
 
-    <footer>© 2026 Keiji Komatsu</footer>
+    <section id="want" class="centered">
+      <h2>Want to</h2>
+      <ul class="want">
+        <li>プレイヤーとしてだけでなく、チームを動かすマネジメントに挑戦したい</li>
+        <li>クラウド活用の企画・提案・設計構築・自動化に取り組みたい</li>
+        <li>ピラティスなどの指導を通して、体を動かす楽しさを届けたい</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="centered">
+      <h2>Contact</h2>
+      <div class="links">
+        <a href="https://github.com/keijikomatsu" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.instagram.com/komachan333/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </section>
+
+    <footer>© <span id="y">2026</span> Keiji Komatsu</footer>
   </div>
+  <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
 </body>
 </html>
